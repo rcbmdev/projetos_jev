@@ -1,0 +1,88 @@
+=====================================================================
+ COMO CRIAR O AMBIENTE VIRTUAL (.venv) PARA OS NOTEBOOKS JEV + CLAUDE
+=====================================================================
+
+Pré-requisito: Python 3.11 ou superior instalado.
+  Verifique com:  python --version   (Windows)
+                  python3 --version  (macOS / Linux)
+
+Todos os comandos abaixo devem ser executados DENTRO da pasta do
+projeto (a pasta que contém os arquivos .ipynb e o requirements.txt).
+
+
+---------------------------------------------------------------------
+ WINDOWS (PowerShell)
+---------------------------------------------------------------------
+
+1. Criar o ambiente virtual:
+     python -m venv .venv
+
+2. Ativar o ambiente:
+     .venv\Scripts\Activate.ps1
+
+   Se aparecer erro de "execução de scripts desabilitada", rode uma vez:
+     Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+   e tente ativar novamente.
+
+   (No Prompt de Comando / cmd.exe use:  .venv\Scripts\activate.bat)
+
+3. Atualizar o pip e instalar as dependências:
+     python -m pip install --upgrade pip
+     pip install -r requirements.txt
+
+
+---------------------------------------------------------------------
+ macOS e LINUX (Terminal: bash / zsh)
+---------------------------------------------------------------------
+
+1. Criar o ambiente virtual:
+     python3 -m venv .venv
+
+   No Linux (Debian/Ubuntu), se der erro dizendo que o venv não está
+   disponível, instale antes:
+     sudo apt install python3-venv
+
+2. Ativar o ambiente:
+     source .venv/bin/activate
+
+3. Atualizar o pip e instalar as dependências:
+     python -m pip install --upgrade pip
+     pip install -r requirements.txt
+
+
+---------------------------------------------------------------------
+ DEPOIS DE ATIVAR (vale para todos os sistemas)
+---------------------------------------------------------------------
+
+Quando o ambiente está ativo, o terminal mostra "(.venv)" no início
+da linha.
+
+4. Registrar o .venv como kernel do Jupyter (opcional, recomendado):
+     python -m ipykernel install --user --name jev-claude --display-name "Python (.venv jev-claude)"
+
+5. Criar o arquivo .env com a sua chave do OpenRouter
+   (https://openrouter.ai/keys), na mesma pasta dos notebooks:
+     OPENROUTER_API_KEY=sk-or-...
+
+6. Abrir o JupyterLab:
+     jupyter lab
+
+   O navegador abrirá automaticamente. Abra o notebook desejado e,
+   se necessário, selecione o kernel "Python (.venv jev-claude)" em
+   Kernel > Change Kernel.
+
+
+---------------------------------------------------------------------
+ COMANDOS ÚTEIS
+---------------------------------------------------------------------
+
+Desativar o ambiente:
+     deactivate
+
+Recriar o ambiente do zero (apague a pasta .venv e repita os passos):
+     Windows:        Remove-Item -Recurse -Force .venv
+     macOS / Linux:  rm -rf .venv
+
+Observação: as células "%pip install ..." no início de cada notebook
+não são necessárias se você instalou o requirements.txt, mas podem
+ser executadas sem problema.

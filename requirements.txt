@@ -1,0 +1,15 @@
+# Dependências dos notebooks Jev + Claude
+# Requer Python 3.11 ou superior (pandas 3.x não suporta versões anteriores)
+# Instalação: pip install -r requirements.txt
+
+# --- Ambiente de desenvolvimento ---
+jupyterlab==4.6.0          # interface para abrir e rodar os notebooks
+ipykernel==7.3.0           # registra o .venv como kernel do Jupyter
+
+# --- Bibliotecas usadas pelos notebooks ---
+# Usadas em: 01_roteador, 02_extracao, 03-corretor, 04_chatbot
+requests==2.34.2           # chamadas HTTP à API do OpenRouter (Jev e Claude)
+python-dotenv==1.2.2       # carrega a OPENROUTER_API_KEY do arquivo .env
+pandas==3.0.6              # tabelas de resultados e relatórios CSV
+jinja2==3.1.6              # necessário para o pandas DataFrame.style (tabelas formatadas)
+matplotlib==3.11.0         # gráficos / suporte a estilos do pandas

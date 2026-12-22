@@ -1,0 +1,46 @@
+﻿aluno,nivel,nota,feedback
+Ana,Excede,10.0,"Olá, Ana! Parabéns pelo excelente trabalho! 🎉
+
+**Ponto positivo:** Sua validação de entrada está muito bem implementada! Usar `any(n < 0 or n > 10 for n in notas)` para checar notas inválidas antes de calcular a média é uma prática elegante e evita que dados incorretos gerem resultados sem sentido. A docstring também está clara e direto ao ponto.
+
+**O que pode melhorar:** Seus `asserts` testam os casos ""felizes"" (aprovado e lista vazia), mas não testam a validação que você mesma implementou! Por que isso importa? Porque testes servem justamente para garantir que seu código se comporta como esperado em *todos* os cenários, incluindo os de erro — sem eles, uma mudança futura no código poderia quebrar a validação sem você perceber.
+
+**Dica para você investigar:** Como você testaria, usando `assert`, que a função realmente lança um `ValueError` quando recebe uma nota como `15`? Dá uma olhada em `pytest.raises` ou no bloco `try/except` para descobrir uma forma de fazer isso!
+
+Continue assim, Ana! 🚀"
+Bruno,Atende,6.7,"Olá, Bruno! 👏
+
+Seu código está muito bem estruturado! Você resolveu todos os 4 requisitos do enunciado corretamente, incluindo o tratamento da lista vazia, que muitos alunos esquecem.
+
+**Ponto positivo:** Gostei muito de você verificar o caso da lista vazia *antes* de calcular a média. Isso evita um erro de divisão por zero (`ZeroDivisionError`) que aconteceria se você tentasse fazer `sum(notas) / len(notas)` com uma lista vazia. Ótima atenção aos detalhes!
+
+**Para refletir:** Seu código está correto, mas já pensou em como ele se comportaria se alguém passasse uma nota fora do intervalo, como 15 ou -3? O enunciado diz que as notas vão de 0 a 10, mas será que seria interessante o código ""se proteger"" caso isso não aconteça?
+
+Isso não é uma correção obrigatória agora, mas é um ótimo exercício mental para pensar em código mais robusto no futuro! Continue assim! 🚀"
+Carla,Parcial,3.3,"Olá, Carla!
+
+Seu ponto forte: o cálculo da média com `sum(notas) / len(notas)` está correto e bem enxuto — mostra que você entendeu a lógica principal do problema!
+
+O que precisa melhorar: você usou `>` em vez de `>=` nas comparações. Pense no seguinte: se um aluno tira média exatamente 7, pelo enunciado ele deveria ser ""Aprovado"", mas no seu código `7 > 7` é `False`, então ele cairia para ""Recuperação"". Isso muda o resultado para quem está exatamente nos limites (7 ou 5).
+
+Além disso, você não tratou o caso de lista vazia. O que aconteceria se `notas` fosse `[]`? Tente rodar seu código com essa entrada e veja o erro que aparece — isso vai te ajudar a entender onde adicionar essa verificação.
+
+Dica: revise os operadores de comparação e pense em como testar `len(notas) == 0` antes de calcular a média. Você está no caminho certo! 💪"
+Diego,Não atende,0.0,"Olá, Diego!
+
+Vamos analisar seu código juntos:
+
+**Ponto positivo:** Você usou corretamente a estrutura de `if` para comparar valores com os limites de nota — isso mostra que você entende a lógica de comparação que será necessária no problema.
+
+**O que precisa melhorar:** Seu código não calcula a média das notas, que é o núcleo do problema! Atualmente, ele está verificando cada nota individualmente dentro do `for`, e o `return` dentro do loop faz a função parar na primeira nota, sem nem olhar as outras. Além disso, faltam os casos ""Recuperação"" e ""Sem notas"".
+
+**Dica para você refletir:** Como você faria, em Python, para somar todos os elementos de uma lista e depois dividir pela quantidade deles? Existe uma função pronta em Python que soma uma lista (dica: começa com ""s"")... Depois de calcular essa média em uma variável separada, aí sim você usa os `if`/`elif`/`else` para decidir o resultado — fora do loop, pois você precisa da lista inteira antes de decidir!
+
+Você está no caminho certo, continue tentando! 💪"
+Eduarda,Parcial,3.0,"Oi, Eduarda! Vamos analisar seu código?
+
+**Ponto positivo:** Sua lógica de decisão com os operadores ternários encadeados está muito boa e enxuta! A condição das faixas de nota (>= 7, >= 5, senão Reprovado) está correta.
+
+**O que precisa melhorar:** O problema é que sua função usa `print()` em vez de `return`. Isso significa que a função mostra o resultado na tela, mas não *devolve* esse valor para quem a chamou. Quando um código externo tentar usar `resultado = situacao_aluno(notas)`, a variável `resultado` vai ficar vazia (None), porque a função não retornou nada de fato. Além disso, note que o nome da função também está diferente do exigido no enunciado.
+
+**Dica para você:** Troque todos os `print` por `return` e teste assim: `x = situacao(notas)` e depois `print(x)`. O que aparece? Isso vai te ajudar a entender a diferença entre exibir um valor e retorná-lo!"

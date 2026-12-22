@@ -1,0 +1,23 @@
+﻿contrato,campo,valor_extraido,p_no_texto,status
+contrato_A,locador,Marcos Vinícius Pereira,0.61,⚠️ revisar
+contrato_A,locatario,Juliana Costa Ramos,0.83,⚠️ revisar
+contrato_A,endereco_imovel,"Rua das Gaivotas, 120, apto 304, Ingleses, Florianópolis/SC",0.45,⚠️ revisar
+contrato_A,finalidade,Residencial,0.36,⚠️ revisar
+contrato_A,valor_aluguel,"R$ 3.200,00",0.79,⚠️ revisar
+contrato_A,vencimento,dia 10,0.97,✅ confirmado
+contrato_A,prazo_meses,30,0.63,⚠️ revisar
+contrato_A,data_inicio,01/03/2026,0.52,⚠️ revisar
+contrato_A,indice_reajuste,IPCA,0.92,✅ confirmado
+contrato_A,caucao,3 aluguéis,0.97,✅ confirmado
+contrato_A,multa_rescisao,"3 aluguéis, proporcional ao tempo restante",0.82,⚠️ revisar
+contrato_B,locador,Ana Beatriz Lopes,0.79,⚠️ revisar
+contrato_B,locatario,Rafael Nunes,0.72,⚠️ revisar
+contrato_B,endereco_imovel,"Av. Beira-Mar Norte, 2500, sala 12, Florianópolis/SC",0.47,⚠️ revisar
+contrato_B,finalidade,comercial,0.54,⚠️ revisar
+contrato_B,valor_aluguel,"R$ 4.750,00",0.85,✅ confirmado
+contrato_B,vencimento,5º dia útil de cada mês,0.95,✅ confirmado
+contrato_B,prazo_meses,12,0.55,⚠️ revisar
+contrato_B,data_inicio,15/04/2026,0.31,⚠️ revisar
+contrato_B,indice_reajuste,,,— ausente
+contrato_B,caucao,,,— ausente
+contrato_B,multa_rescisao,2 aluguéis vigentes,0.92,✅ confirmado
